@@ -1,0 +1,5 @@
+{
+  "name": "neesh-rules",
+  "version": "0.1.0",
+  "description": "Neesh's personal always-on agent rules: Vercel previews via the connector, assume Vercel access, LaunchDarkly env in cloud agents"
+}
