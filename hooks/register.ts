@@ -1,7 +1,12 @@
 import type { Register } from 'claude-code'
+import { RULES } from './rules.ts'
 
-// The rules live in RULES.md and reach every session through ~/.claude/CLAUDE.md
-// (`@/Users/neesh/neesh-rules/RULES.md`). They used to be injected here through
-// prompt.section, but Claude Code's built-in cc-plugin-sec-default runs first and
-// skips other plugins' prompt.section hooks, so that never reached the model.
-export const register: Register = () => {}
+// Adds the rules as a context block on the conversation's first message.
+// (prompt.section, the system-prompt route, is skipped: Claude Code's built-in
+// cc-plugin-sec-default runs first and does not pass it to other plugins.)
+export const register: Register = on => {
+  on('prompt.context', async ($, e, next) => {
+    const built = await next(e)
+    return { ...built, blocks: [...built.blocks, { name: 'neeshRules', text: RULES }] }
+  })
+}
