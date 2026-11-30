@@ -1,8 +1,9 @@
 #!/bin/zsh
 # Builds every copy of the rules from RULES.md (the one source of truth):
-#   hooks/rules.ts            what the plugin adds to Claude Code sessions (local and cloud)
+#   hooks/rules.ts            what the plugin adds to local Claude Code sessions
 #   ~/.codex/AGENTS.md        the marked "neesh-rules" section, for Codex
 #   installed plugin cache    so local sessions pick it up without reinstalling
+#   PREFERENCES.md            to paste into claude.ai profile preferences (cloud sessions)
 # The rules version is the date plus a hash of RULES.md, so agents can name it.
 # Run after editing RULES.md, then commit and push.
 set -e
@@ -29,6 +30,12 @@ text = re.sub(r"\n*<!-- neesh-rules:start.*?<!-- neesh-rules:end -->\n?", "\n", 
 text = re.sub(r"\n*# PR short name and test links \(Dia tab groups\)\n.*\Z", "\n", text, flags=re.S)
 text = text.rstrip() + f"\n\n{start}\n{rules}{end}\n"
 open(codex, "w").write(text)
+# The claude.ai profile preferences copy (cloud sessions read those, not this plugin).
+header_re = re.compile(r"\A# Neesh's rules \(from the neesh-rules plugin\)\n\nSource:.*?\n\n", re.S)
+prefs = header_re.sub("", rules)
+prefs = (f"Source: neesh-rules RULES.md, rules version {version}, pasted into claude.ai preferences. "
+         "If asked where a rule came from, say \"claude.ai preferences (neesh-rules " + version + ")\".\n\n" + prefs)
+open(os.path.join(d, "PREFERENCES.md"), "w").write(prefs)
 print("rules", version)
 EOF
 
@@ -37,4 +44,6 @@ for v in "$CACHE"/*(N/); do
   cp "$DIR/hooks/register.ts" "$DIR/hooks/rules.ts" "$v/hooks/"
   cp "$DIR/.claude-plugin/plugin.json" "$v/.claude-plugin/plugin.json"
 done
-echo "updated hooks/rules.ts, ~/.codex/AGENTS.md and the installed plugin"
+pbcopy < "$DIR/PREFERENCES.md"
+echo "updated hooks/rules.ts, ~/.codex/AGENTS.md, the installed plugin and PREFERENCES.md"
+echo "PREFERENCES.md is on your clipboard: paste it into claude.ai > Settings > Profile > personal preferences (cloud sessions read that)"
