@@ -2,6 +2,12 @@
 
 Neesh's agent rules. **`RULES.md` is the one source of truth.**
 
+Every Claude session gets them from the **neesh-rules connector**
+(`https://neesh-rules.vercel.app/api/mcp`, `api/mcp.ts`, on the personal Vercel
+Hobby account): it sends `# Core` as its instructions and serves each
+`# Topic:` section through its `get_neesh_rules` tool. It reads RULES.md from
+GitHub, so pushing to main updates new sessions within a minute.
+
 ```bash
 ./build.sh      # after editing RULES.md, then commit and push
 ```

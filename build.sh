@@ -14,6 +14,13 @@ VERSION="$(date +%Y-%m-%d)-$HASH"
 /usr/bin/python3 - "$DIR" "$VERSION" <<'EOF'
 import os, re, sys
 d, version = sys.argv[1], sys.argv[2]
+raw = open(os.path.join(d, "RULES.md")).read()
+core = re.search(r"^# Core\n(.*?)(?=^# |\Z)", raw, re.S | re.M)
+if not core:
+    sys.exit("RULES.md has no '# Core' section")
+CORE_LIMIT = 1650  # the connector adds a ~240-character source line and keeps instructions under 1,900 (Claude Code cuts at ~2,000)
+if len(core.group(1).strip()) > CORE_LIMIT:
+    sys.exit(f"'# Core' is {len(core.group(1).strip())} characters; keep it under {CORE_LIMIT} (move task-specific rules into a '# Topic:' section)")
 rules = open(os.path.join(d, "RULES.md")).read().replace("{{VERSION}}", version).rstrip() + "\n"
 
 esc = rules.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
