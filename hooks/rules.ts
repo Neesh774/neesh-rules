@@ -1,8 +1,8 @@
 // Generated from RULES.md by build.sh. Edit RULES.md, not this file.
-export const RULES_VERSION = '2026-11-30-d0d507e'
+export const RULES_VERSION = '2026-11-30-553a14c'
 export const RULES = `# Neesh's rules (neesh-rules)
 
-Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version 2026-11-30-d0d507e, loaded by the neesh-rules plugin. If you are asked where a rule came from, say "neesh-rules via the neesh-rules plugin, version 2026-11-30-d0d507e". Neesh may also have similar text in their claude.ai profile preferences; that copy has no version tag, so name each source you actually see.
+Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version 2026-11-30-553a14c, loaded by the neesh-rules plugin. If you are asked where a rule came from, say "neesh-rules via the neesh-rules plugin, version 2026-11-30-553a14c". Neesh may also have similar text in their claude.ai profile preferences; that copy has no version tag, so name each source you actually see.
 
 # Core
 - Plain, short, high-level first. No slop or jargon; a few key numbers, not walls of them.
@@ -48,6 +48,6 @@ Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version 2
 - They live in RULES.md in github.com/Neesh774/neesh-rules (public, branch main). Edit that file; nothing else holds a copy you should edit.
 - Where a rule goes: "# Core" is sent to every session and must stay short (build.sh fails past 1,650 characters), so only rules that apply to nearly every message go there. Anything tied to a task goes in a "# Topic: <name>" section; a new topic also needs adding to the core's "Before you…" line so agents know when to read it.
 - Keep my wording style: short, plain bullets, no duplicates. If a new rule conflicts with an old one, replace the old one.
-- Publish: on my Mac, run ./build.sh in ~/neesh-rules (checks the core fits; updates the local plugin, Codex copy and PREFERENCES.md), commit, and push to main. The repo pushes as Neesh774 through a repo-local credential helper. The neesh-rules connector reads RULES.md from GitHub, so new sessions get the change within a minute, no redeploy.
+- Publish: commit and push RULES.md to main. Every new session, local and cloud, downloads it at start through a SessionStart hook, so nothing else needs updating. On my Mac, run ./build.sh in ~/neesh-rules first: it checks the core still fits and refreshes the Codex copy. The repo pushes as Neesh774 through a repo-local credential helper.
 - Where you can't push (for example a cloud session without access to Neesh774 repos), give me the exact diff to apply instead.
 `
