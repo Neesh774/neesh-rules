@@ -1,8 +1,8 @@
 // Generated from RULES.md by build.sh. Edit RULES.md, not this file.
-export const RULES_VERSION = '2026-11-30-335702b'
-export const RULES = `# Neesh's rules (from the neesh-rules plugin)
+export const RULES_VERSION = '2026-11-30-d0d507e'
+export const RULES = `# Neesh's rules (neesh-rules)
 
-Source: the neesh-rules plugin (github.com/Neesh774/neesh-rules, RULES.md), rules version 2026-11-30-335702b. If you are asked where a rule came from, say it came from the neesh-rules plugin and give this version. Neesh may also have similar text in their claude.ai profile preferences; that copy has no version tag, so name each source you actually see.
+Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version 2026-11-30-d0d507e, loaded by the neesh-rules plugin. If you are asked where a rule came from, say "neesh-rules via the neesh-rules plugin, version 2026-11-30-d0d507e". Neesh may also have similar text in their claude.ai profile preferences; that copy has no version tag, so name each source you actually see.
 
 # Core
 - Plain, short, high-level first. No slop or jargon; a few key numbers, not walls of them.

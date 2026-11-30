@@ -21,7 +21,7 @@ if not core:
 CORE_LIMIT = 1650  # the connector adds a ~240-character source line and keeps instructions under 1,900 (Claude Code cuts at ~2,000)
 if len(core.group(1).strip()) > CORE_LIMIT:
     sys.exit(f"'# Core' is {len(core.group(1).strip())} characters; keep it under {CORE_LIMIT} (move task-specific rules into a '# Topic:' section)")
-rules = open(os.path.join(d, "RULES.md")).read().replace("{{VERSION}}", version).rstrip() + "\n"
+rules = open(os.path.join(d, "RULES.md")).read().replace("{{VERSION}}", version).replace("{{VIA}}", "the neesh-rules plugin").rstrip() + "\n"
 
 esc = rules.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
 open(os.path.join(d, "hooks/rules.ts"), "w").write(
@@ -38,7 +38,7 @@ text = re.sub(r"\n*# PR short name and test links \(Dia tab groups\)\n.*\Z", "\n
 text = text.rstrip() + f"\n\n{start}\n{rules}{end}\n"
 open(codex, "w").write(text)
 # The claude.ai profile preferences copy (cloud sessions read those, not this plugin).
-header_re = re.compile(r"\A# Neesh's rules \(from the neesh-rules plugin\)\n\nSource:.*?\n\n", re.S)
+header_re = re.compile(r"\A# Neesh's rules[^\n]*\n\nSource:.*?\n\n", re.S)
 prefs = header_re.sub("", rules)
 prefs = (f"Source: neesh-rules RULES.md, rules version {version}, pasted into claude.ai preferences. "
          "If asked where a rule came from, say \"claude.ai preferences (neesh-rules " + version + ")\".\n\n" + prefs)

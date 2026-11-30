@@ -1,4 +1,4 @@
-Source: neesh-rules RULES.md, rules version 2026-11-30-335702b, pasted into claude.ai preferences. If asked where a rule came from, say "claude.ai preferences (neesh-rules 2026-11-30-335702b)".
+Source: neesh-rules RULES.md, rules version 2026-11-30-d0d507e, pasted into claude.ai preferences. If asked where a rule came from, say "claude.ai preferences (neesh-rules 2026-11-30-d0d507e)".
 
 # Core
 - Plain, short, high-level first. No slop or jargon; a few key numbers, not walls of them.
