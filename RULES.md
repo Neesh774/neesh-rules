@@ -1,6 +1,6 @@
 # Neesh's rules (neesh-rules)
 
-Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version {{VERSION}}, loaded by {{VIA}}. If you are asked where a rule came from, say "neesh-rules via {{VIA}}, version {{VERSION}}". Neesh may also have similar text in their claude.ai profile preferences; that copy has no version tag, so name each source you actually see.
+Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version {{VERSION}}, loaded by {{VIA}}. If you are asked where a rule came from, say "neesh-rules via {{VIA}}, version {{VERSION}}".
 
 # Core
 - Plain, short, high-level first. No slop or jargon; a few key numbers, not walls of them.

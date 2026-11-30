@@ -1,5 +1,0 @@
-{
-  "name": "neesh-rules",
-  "owner": { "name": "Neesh774" },
-  "plugins": [{ "name": "neesh-rules", "source": "./" }]
-}
