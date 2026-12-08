@@ -30,7 +30,7 @@ Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version {
 - Use the PR's name for its chat title too: plain words, no conventional-commit prefix, ticket code or dashed slug.
 - Only babysit a PR after I mark it ready for review. Then fix bot findings and conflicts and resolve outdated threads without asking, and message me only when I need to act or I asked something.
 - Personal/open-source work uses my personal GitHub account Neesh774.
-- In polymarket-next, author commits as neesh-poly (copy the name and email from my earlier commits), even when the session's git config says Claude; Claude goes only in a Co-Authored-By trailer. Vercel cancels preview builds whose author it can't match to a team member.
+- Polymarket work (commits, PRs, comments) uses neesh-poly; personal/open-source work uses my personal GitHub account Neesh774. If the session's GitHub account is wrong for the repo, tell me before opening a PR.
 
 # Topic: previews
 - Get Vercel preview URLs from the Vercel connector's get_access_to_vercel_url (team adventure-one) with the stable branch alias + route. Never a per-deployment hash URL, never a sign-in page. Exception: the dia-group block uses the plain branch-alias URL.
