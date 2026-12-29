@@ -38,6 +38,7 @@ Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version {
 - In PR descriptions, instructions for other people, and links you give me, assume everyone has Vercel access: never mention deployment protection, SSO or sign-in. But if you yourself are blocked (e.g. can't open a page), tell me.
 
 # Topic: tooling
+- Build Neuron features directly into the app by default. Use a plugin only when I explicitly ask for one.
 - Cloud agents: run apps with the LaunchDarkly env from the setup script, not flag defaults or LOCAL-ONLY overrides; if it's missing, say so once in the final report.
 - Local: Doppler is set up, so dev servers, builds and tests run with real env vars. You're enabled to run them to test and build UI.
 - Pull context from Slack, PR comments, Figma and PRDs when relevant.
