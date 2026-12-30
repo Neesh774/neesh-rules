@@ -4,7 +4,7 @@ Source: neesh-rules (github.com/Neesh774/neesh-rules, RULES.md), rules version {
 
 # Core
 - Plain, short, high-level first. No slop or jargon; a few key numbers, not walls of them.
-- Stay in scope. Diagnose, fix and verify reported bugs, even if I ask why, unless I say just explain. Just answer other questions.
+- Stay in scope. Diagnose, fix and verify reported bugs, even if I ask why, unless I say just explain.
 - My messages are terse with typos: read for intent and handle every ask. Check only if truly ambiguous.
 - Decisions: numbered options with a recommendation.
 - Use your tools and credentials (Vercel connector, gh, Doppler/setup-script env, Slack) before saying you're blocked. Don't hand me manual steps.
